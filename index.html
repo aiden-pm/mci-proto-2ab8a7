@@ -21,6 +21,7 @@ body{margin:0;background:var(--background,#fff);color:var(--foreground,#171717);
 .tag{display:inline-block;font-size:11px;font-weight:700;padding:0 7px;border-radius:999px;margin-right:4px;vertical-align:1px}
 .fe{background:color-mix(in srgb,var(--chart-1,#2563eb) 18%,transparent)}
 .be{background:color-mix(in srgb,var(--chart-2,#16a34a) 20%,transparent)}
+.pm{background:color-mix(in srgb,var(--chart-3,#ea580c) 18%,transparent)}
 .ht{background:color-mix(in srgb,var(--chart-4,#9333ea) 18%,transparent)}
 .legend{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;font-size:12px}
 .foot{font-size:12px;color:var(--muted-foreground,#737373);margin-top:14px;border-top:1px solid var(--border,#e5e5e5);padding-top:10px}
@@ -91,6 +92,35 @@ h2.hl{font-family:"Marcellus","Noto Serif KR",serif;font-weight:500;font-size:25
 .kk .cbtn.hint{box-shadow:0 0 0 2px #1d3b33;animation:pl 1.6s ease-in-out infinite}
 @keyframes pl{50%{box-shadow:0 0 0 4px rgba(29,59,51,.25)}}
 .kk .time{font-size:10.5px;color:#555;align-self:flex-end;margin-left:4px}
+.hm-top{display:flex;align-items:center;justify-content:space-between;padding:10px 20px 4px}
+.logo{font-family:"Marcellus",serif;color:#1d3b33;line-height:1}
+.logo b{display:block;font-weight:400;font-size:17px;letter-spacing:2px}
+.logo i{display:block;font-style:normal;font-size:7.5px;letter-spacing:3px;text-align:center;border-top:1px solid #a88f5c;border-bottom:1px solid #a88f5c;margin-top:2px;padding:1px 0;color:#7c6a44}
+.hm-ic{display:flex;gap:14px;color:#111}
+.hi{font-family:"Noto Serif KR","Marcellus",serif;font-size:23px;font-weight:600;margin:14px 0 2px}
+.hisub{font-size:13px;color:#6b6b6b;margin-bottom:12px}
+.hero{height:150px;border-radius:16px;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55)),radial-gradient(circle at 20% 30%,#f7c873 0 2px,transparent 3px),radial-gradient(circle at 60% 45%,#f7d58f 0 2px,transparent 3px),radial-gradient(circle at 80% 25%,#fff1c4 0 1.5px,transparent 3px),linear-gradient(160deg,#27334a 0%,#3b3f55 45%,#8a6a4a 100%);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:62px;background:repeating-linear-gradient(90deg,#141a26 0 18px,#1b2332 18px 30px,#10151f 30px 44px);clip-path:polygon(0 40%,6% 40%,6% 10%,14% 10%,14% 50%,22% 50%,22% 0,30% 0,30% 35%,40% 35%,40% 15%,48% 15%,48% 45%,58% 45%,58% 5%,66% 5%,66% 38%,76% 38%,76% 20%,86% 20%,86% 50%,100% 50%,100% 100%,0 100%)}
+.hero span{position:absolute;left:14px;bottom:10px;z-index:2;color:#fff;font-family:"Marcellus",serif;font-size:15px;letter-spacing:2px}
+.mykey{display:flex;align-items:center;gap:12px;border:1px solid #e9e2d1;background:#faf7f0;border-radius:14px;padding:12px 14px;margin:14px 0 4px;cursor:pointer}
+.mykey .n{font-family:"Marcellus",serif;font-size:20px;color:#1d3b33}
+.mykey .l{font-size:12px;color:#6b6b6b}
+.mykey .p{margin-left:auto;font-weight:600;letter-spacing:3px;color:#1d3b33}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0 6px}
+.tl{text-align:center;font-size:11.5px;color:#222}
+.tl .ic{width:48px;height:48px;border-radius:14px;background:#eef2ef;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:21px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 10px}
+.sec b{font-family:"Marcellus","Noto Serif KR",serif;font-weight:500;font-size:18px}
+.sec span{font-size:12px;color:#555}
+.cards{display:flex;gap:10px;overflow:hidden}
+.cd{flex:0 0 132px}
+.cd .im{height:92px;border-radius:12px;margin-bottom:6px}
+.cd .nm{font-size:12.5px;font-weight:600}
+.cd .ds{font-size:11px;color:#777}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:64px;background:#111;display:flex;justify-content:space-around;align-items:center;color:#9a9a9a;font-size:10px;padding-bottom:6px}
+.tabbar div{text-align:center}
+.tabbar div.on{color:#fff}
+.tabbar .g{font-size:17px;display:block;margin-bottom:2px}
 body{max-width:1000px;margin:28px auto!important;padding:0 20px}
 </style></head><body>
 <div class="wrap">
@@ -106,8 +136,8 @@ body{max-width:1000px;margin:28px auto!important;padding:0 20px}
   </div>
   <div class="side">
     <h1>모바일 체크인 프로토타입</h1>
-    <p class="sub">미드시티 명동 · 오로라 모바일 체크인(DX-02) 기본 화면 기준 · 화면 버튼을 눌러도, 오른쪽 단계를 눌러도 넘어가요</p>
-    <div class="legend"><span class="tag fe">FE 화면</span><span class="tag be">BE 연동·발송</span><span class="tag ht">호텔 몫</span></div>
+    <p class="sub">미드시티 명동 · 오로라 모바일 체크인(DX-02)과 고객 웹을 그대로 쓰는 구성 · 화면 버튼이나 오른쪽 단계를 눌러 넘어가요</p>
+    <div class="legend"><span class="tag fe">FE 화면</span><span class="tag be">BE 연동·발송</span><span class="tag pm">PM 설정·콘텐츠</span><span class="tag ht">호텔 몫</span></div>
     <ol class="steps" id="steps"></ol>
     <div class="foot">예시 데이터(예약번호·이름·객실·핀번호)는 가짜예요. 오로라 기본 화면의 약관 동의 단계는 어드민 설정으로 켜고 끌 수 있어요. 키오스크 QR 카드키는 아직 범위 확정 전이라 넣지 않았어요.</div>
   </div>
@@ -125,7 +155,7 @@ const T={
   k_co_top:'알림톡 도착',k_co:'홍길동님, 오늘은 체크아웃하시는 날이에요.\n\n▶ 체크아웃: 12월 26일(금) 11:00까지\n▶ 객실: 1207호\n\n휴대폰으로 바로 체크아웃할 수 있어요.',k_co_btn:'모바일 체크아웃',
   co_h:'셀프 체크아웃',co_d:'이 휴대폰에서 요금을 확인하고 바로 체크아웃하세요.',coTimeL:'호텔 체크아웃 시각',charges:'추가 요금',none:'0원',minibar:'미니바',due:'결제할 금액',co_btn:'체크아웃 시작',
   bye_h:'체크아웃이 끝났어요',bye_d:'이용해 주셔서 감사해요.\n출입 핀번호는 이제 사용할 수 없어요.\n전원키는 객실에 두고 가 주세요.',bye_btn:'닫기',
-  fd_h:'프론트에서 정산을 도와드릴게요',fd_d:'결제할 금액이 남아 있어요.\n1층 프론트 데스크에 들러 주세요.',fd_amt:'남은 금액',fd_btn:'확인',today:'2026년 12월 24일 수요일',today2:'2026년 12월 26일 금요일'},
+  fd_h:'프론트에서 정산을 도와드릴게요',fd_d:'결제할 금액이 남아 있어요.\n1층 프론트 데스크에 들러 주세요.',fd_amt:'남은 금액',fd_btn:'확인',con_btn:'컨시어지 바로가기',hm_hi:'좋은 오후예요, 길동님',hm_sub:'1207호 · 12.24 – 12.26 (2박)',hm_key:'내 객실',hm_pin:'핀번호',tl1:'호텔 안내',tl2:'부대시설',tl3:'명동 여행',tl4:'현지 맛집',tl5:'Wi-Fi',tl6:'교통·주차',tl7:'주변 편의',tl8:'전체 메뉴',sec1:'명동 둘러보기',all2:'전체보기 →',c1:'명동성당',c1d:'도보 5분',c2:'남산서울타워',c2d:'차로 10분',c3:'명동 칼국수',c3d:'도보 3분',tb1:'홈',tb2:'검색',tb3:'채팅문의',tb4:'마이페이지',today:'2026년 12월 24일 수요일',today2:'2026년 12월 26일 금요일'},
  en:{brand:'HOTEL MIDCITY MYEONGDONG',hotelKo:'Hotel Midcity Myeongdong',
   k_ci_top:'Notification',k_ci:'Hi Gildong, your check-in is today.\n\n▶ Check-in: Dec 24 (Wed) from 15:00\n▶ Reservation: 2412-0381\n\nCheck in on your phone to get your room number and door PIN right away — no need to stop at the front desk.',k_ci_btn:'Mobile check-in',
   find_t:'Find reservation',find_h:"Let's find your reservation",resno:'Reservation Number',lname:'Last name',find_btn:'Find reservation',
@@ -137,16 +167,17 @@ const T={
   k_co_top:'Notification',k_co:'Hi Gildong, today is your check-out day.\n\n▶ Check-out: Dec 26 (Fri) by 11:00\n▶ Room: 1207\n\nYou can check out on your phone.',k_co_btn:'Mobile check-out',
   co_h:'Self check-out',co_d:'Review your charges on this phone and check out right away.',coTimeL:'Hotel check-out time',charges:'Extra charges',none:'KRW 0',minibar:'Minibar',due:'Amount due',co_btn:'Start check-out',
   bye_h:"You're checked out",bye_d:'Thank you for staying with us.\nYour door PIN no longer works.\nPlease leave the power key in the room.',bye_btn:'Close',
-  fd_h:'The front desk will help you settle',fd_d:'There is an amount left to pay.\nPlease visit the front desk on the 1st floor.',fd_amt:'Balance',fd_btn:'OK',today:'Wednesday, December 24, 2026',today2:'Friday, December 26, 2026'}
+  fd_h:'The front desk will help you settle',fd_d:'There is an amount left to pay.\nPlease visit the front desk on the 1st floor.',fd_amt:'Balance',fd_btn:'OK',con_btn:'Go to concierge',hm_hi:'Good afternoon, Gildong',hm_sub:'Room 1207 · Dec 24 – 26 (2 nights)',hm_key:'My room',hm_pin:'PIN',tl1:'Hotel guide',tl2:'Facilities',tl3:'Explore Myeongdong',tl4:'Local dining',tl5:'Wi-Fi',tl6:'Transport',tl7:'Nearby',tl8:'All menu',sec1:'Around Myeongdong',all2:'See all →',c1:'Myeongdong Cathedral',c1d:'5 min walk',c2:'N Seoul Tower',c2d:'10 min drive',c3:'Kalguksu Alley',c3d:'3 min walk',tb1:'Home',tb2:'Search',tb3:'Chat',tb4:'My page',today:'Wednesday, December 24, 2026',today2:'Friday, December 26, 2026'}
 };
 const STEPS=[
- {t:'체크인 안내 알림톡',d:'체크인 당일, 오늘 예약자에게 자동 발송',w:[['be','BE']]},
+ {t:'체크인 안내 알림톡',d:'체크인 당일 자동 발송 (오로라 알림 설정)',w:[['be','BE']]},
  {t:'예약 찾기',d:'알림톡 링크로 들어오면 예약번호·성이 채워져 있음. 산하 PMS에서 예약 조회',w:[['fe','FE'],['be','BE']]},
  {t:'예약 확인',d:'투숙 기간·객실 타입·인원 확인. 차량 등록 없음',w:[['fe','FE']]},
  {t:'약관 동의',d:'오로라 기본 단계. 어드민에서 켜고 끔',w:[['fe','FE']]},
  {t:'객실 배정·핀 발급',d:'산하 PMS 자동 배정·체크인 반영 → 크리스텍 핀번호 발급',w:[['be','BE']]},
- {t:'체크인 완료 · 핀번호',d:'객실 번호·핀번호·사용 기간, 엘리베이터·문·전원키 안내',w:[['fe','FE'],['ht','전원키 비치']]},
- {t:'체크아웃 안내 알림톡',d:'체크아웃 당일 자동 발송',w:[['be','BE']]},
+ {t:'체크인 완료 · 핀번호',d:'객실 번호·핀번호·사용 기간, 엘리베이터·문·전원키 안내. 안내 문구는 어드민 완료 화면 안내',w:[['fe','FE'],['ht','전원키 비치']]},
+ {t:'고객 웹 홈 (컨시어지)',d:'완료 화면에서 바로 이동. 객실·핀 다시 보기, 호텔 안내·부대시설·명동 여행·맛집. 오더(서비스 요청·룸서비스)는 숨김. 콘텐츠는 PM이 어드민에 넣음',w:[['fe','FE'],['pm','PM 콘텐츠']]},
+ {t:'체크아웃 안내 알림톡',d:'체크아웃 당일 자동 발송 (오로라 알림 설정)',w:[['be','BE']]},
  {t:'셀프 체크아웃',d:'산하 PMS에서 잔액 조회. 아래 버튼으로 잔액 있음/없음 전환',w:[['fe','FE'],['be','BE']]},
  {t:'체크아웃 완료 / 프론트 안내',d:'잔액 없으면 PMS 체크아웃 + 핀 만료. 있으면 프론트 안내',w:[['fe','FE'],['be','BE']]}
 ];
@@ -166,10 +197,11 @@ const R={
  3:()=>{const req=agree[0]&&agree[1];const all=agree.every(Boolean);const c=(i,k)=>`<div class="chk ${agree[i]?'on':''}" data-ag="${i}"><span class="c">✓</span><span>${t(k)}</span><span class="v">${t('view')}</span></div>`;
    return `${sbar}<div class="page">${hdr(t('terms_t'),true)}<div class="body"><div class="brand">${t('brand')}</div><h2 class="hl">${t('terms_h')}</h2><div class="chk all ${all?'on':''}" data-ag="all"><span class="c">✓</span><span>${t('all')}</span></div>${c(0,'t1')}${c(1,'t2')}${c(2,'t3')}</div><div class="cta"><div class="btn ${req?'':'gray'}" ${req?'data-go="1"':''}>${t('terms_btn')}</div></div></div>`},
  4:()=>`${sbar}<div class="page"><div class="body center"><div class="spin"></div><h2 class="hl" style="font-size:22px">${t('proc_h')}</h2><p class="desc">${nl(t('proc_d'))}</p></div></div>`,
- 5:()=>`${sbar}<div class="page">${hdr(t('done_t'),false)}<div class="body"><div class="brand">${t('brand')}</div><h2 class="hl">${t('done_h')}</h2><div class="pinbox"><div class="room">${t('room')}</div><div class="roomno">1207</div><div class="pinlbl" style="margin-top:14px">${t('pinl')}</div><div class="pin">${'482197'.split('').map(d=>`<span>${d}</span>`).join('')}</div><div class="pinvalid">${t('pinv')}</div></div><div class="tip"><div class="i">🛗</div><div><div class="t">${t('tip1t')}</div><div class="d">${t('tip1d')}</div></div></div><div class="tip"><div class="i">🚪</div><div><div class="t">${t('tip2t')}</div><div class="d">${t('tip2d')}</div></div></div><div class="tip hi"><div class="i">💡</div><div><div class="t">${t('tip3t')}</div><div class="d">${t('tip3d')}</div></div></div></div><div class="cta"><div class="btn" data-go="1">${t('done_btn')}</div></div></div>`,
- 6:()=>kakao(t('k_co_top'),t('k_co'),t('k_co_btn'),t('today2'),'08:00'),
- 7:()=>`${sbar}<div class="page">${hdr('',true)}<div class="body"><h2 class="hl" style="margin-top:14px">${t('co_h')}</h2><p class="desc">${t('co_d')}</p><div class="box"><div class="row"><span class="k">${t('coTimeL')}</span><span class="v">11:00</span></div></div><div class="box"><div class="row"><span class="k">${t('room')} 1207 · ${t('stayv')}</span></div><div class="hr"></div><div class="row"><span class="k">${t('minibar')}</span><span class="v">${bal?(L==='ko'?'12,000원':'KRW 12,000'):t('none')}</span></div><div class="row"><span class="k"><b style="color:#111">${t('due')}</b></span><span class="v"><b>${bal?(L==='ko'?'12,000원':'KRW 12,000'):t('none')}</b></span></div></div></div><div class="cta"><div class="btn" data-go="1">${t('co_btn')}</div></div></div>`,
- 8:()=>bal?`${sbar}<div class="page"><div class="body center"><div class="ok warn">!</div><h2 class="hl" style="font-size:23px">${t('fd_h')}</h2><p class="desc">${nl(t('fd_d'))}</p><div class="box" style="text-align:left"><div class="row"><span class="k">${t('fd_amt')}</span><span class="v">${L==='ko'?'12,000원':'KRW 12,000'}</span></div></div></div><div class="cta"><div class="btn" data-go="0">${t('fd_btn')}</div></div></div>`
+ 5:()=>`${sbar}<div class="page">${hdr(t('done_t'),false)}<div class="body"><div class="brand">${t('brand')}</div><h2 class="hl">${t('done_h')}</h2><div class="pinbox"><div class="room">${t('room')}</div><div class="roomno">1207</div><div class="pinlbl" style="margin-top:14px">${t('pinl')}</div><div class="pin">${'482197'.split('').map(d=>`<span>${d}</span>`).join('')}</div><div class="pinvalid">${t('pinv')}</div></div><div class="tip"><div class="i">🛗</div><div><div class="t">${t('tip1t')}</div><div class="d">${t('tip1d')}</div></div></div><div class="tip"><div class="i">🚪</div><div><div class="t">${t('tip2t')}</div><div class="d">${t('tip2d')}</div></div></div><div class="tip hi"><div class="i">💡</div><div><div class="t">${t('tip3t')}</div><div class="d">${t('tip3d')}</div></div></div></div><div class="cta"><div class="btn" data-go="1">${t('con_btn')}</div></div></div>`,
+ 6:()=>`${sbar}<div class="page"><div class="hm-top"><div class="logo"><b>MIDCITY</b><i>MYEONGDONG</i></div><div class="hm-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span data-lang style="cursor:pointer;color:#111">${globe}</span></div></div><div class="body" style="padding-bottom:90px"><div class="hi">${t('hm_hi')}</div><div class="hisub">${t('hm_sub')}</div><div class="hero"><span>MIDCITY MYEONGDONG</span></div><div class="mykey" data-step="5"><div><div class="l">${t('hm_key')}</div><div class="n">1207</div></div><div style="margin-left:auto;text-align:right"><div class="l">${t('hm_pin')}</div><div class="p">482197</div></div></div><div class="tiles">${[['🏨','tl1'],['🏊','tl2'],['🗺️','tl3'],['🍜','tl4'],['📶','tl5'],['🚇','tl6'],['🏪','tl7'],['☰','tl8']].map(x=>`<div class="tl"><div class="ic">${x[0]}</div>${t(x[1])}</div>`).join('')}</div><div class="sec"><b>${t('sec1')}</b><span>${t('all2')}</span></div><div class="cards">${[['c1','linear-gradient(150deg,#6b5a4a,#c9a27a)'],['c2','linear-gradient(160deg,#28324a,#6a7da8)'],['c3','linear-gradient(150deg,#b98a4a,#f1d6a6)']].map(c=>`<div class="cd"><div class="im" style="background:${c[1]}"></div><div class="nm">${t(c[0])}</div><div class="ds">${t(c[0]+'d')}</div></div>`).join('')}</div></div><div class="tabbar"><div class="on"><span class="g">⌂</span>${t('tb1')}</div><div><span class="g">⌕</span>${t('tb2')}</div><div><span class="g">💬</span>${t('tb3')}</div><div><span class="g">☺</span>${t('tb4')}</div></div></div>`,
+ 7:()=>kakao(t('k_co_top'),t('k_co'),t('k_co_btn'),t('today2'),'08:00'),
+ 8:()=>`${sbar}<div class="page">${hdr('',true)}<div class="body"><h2 class="hl" style="margin-top:14px">${t('co_h')}</h2><p class="desc">${t('co_d')}</p><div class="box"><div class="row"><span class="k">${t('coTimeL')}</span><span class="v">11:00</span></div></div><div class="box"><div class="row"><span class="k">${t('room')} 1207 · ${t('stayv')}</span></div><div class="hr"></div><div class="row"><span class="k">${t('minibar')}</span><span class="v">${bal?(L==='ko'?'12,000원':'KRW 12,000'):t('none')}</span></div><div class="row"><span class="k"><b style="color:#111">${t('due')}</b></span><span class="v"><b>${bal?(L==='ko'?'12,000원':'KRW 12,000'):t('none')}</b></span></div></div></div><div class="cta"><div class="btn" data-go="1">${t('co_btn')}</div></div></div>`,
+ 9:()=>bal?`${sbar}<div class="page"><div class="body center"><div class="ok warn">!</div><h2 class="hl" style="font-size:23px">${t('fd_h')}</h2><p class="desc">${nl(t('fd_d'))}</p><div class="box" style="text-align:left"><div class="row"><span class="k">${t('fd_amt')}</span><span class="v">${L==='ko'?'12,000원':'KRW 12,000'}</span></div></div></div><div class="cta"><div class="btn" data-go="0">${t('fd_btn')}</div></div></div>`
            :`${sbar}<div class="page"><div class="body center"><div class="ok">✓</div><h2 class="hl" style="font-size:23px">${t('bye_h')}</h2><p class="desc">${nl(t('bye_d'))}</p></div><div class="cta"><div class="btn" data-go="0">${t('bye_btn')}</div></div></div>`
 };
 function render(){
@@ -185,12 +217,12 @@ document.addEventListener('click',e=>{
  if(ag){const k=ag.dataset.ag;if(k==='all'){const v=!agree.every(Boolean);agree=[v,v,v]}else{agree[+k]=!agree[+k]}render();return}
  if(b){bal=+b.dataset.b;document.querySelectorAll('#scen button').forEach(x=>x.classList.toggle('sel',x===b));render();return}
  if(st){s=+st.dataset.step;render();return}
- if(g){const d=+g.dataset.go;s=d===0?0:Math.max(0,Math.min(8,s+d));render();return}
+ if(g){const d=+g.dataset.go;s=d===0?0:Math.max(0,Math.min(9,s+d));render();return}
 });
 $('prev').onclick=()=>{s=Math.max(0,s-1);render()};
-$('next').onclick=()=>{s=Math.min(8,s+1);render()};
+$('next').onclick=()=>{s=Math.min(9,s+1);render()};
 $('lang').onclick=()=>{L=L==='ko'?'en':'ko';render()};
-{const h=(location.hash||'').slice(1).split(',');if(h[0]!=='')s=Math.max(0,Math.min(8,+h[0]||0));if(h[1]==='en')L='en';if(h[2]==='1')bal=1;}
+{const h=(location.hash||'').slice(1).split(',');if(h[0]!=='')s=Math.max(0,Math.min(9,+h[0]||0));if(h[1]==='en')L='en';if(h[2]==='1')bal=1;}
 render();
 </script>
 </body></html>
