@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>모바일 체크인 프로토타입 · 미드시티 명동 (오로라)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Marcellus&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--background,#fff);color:var(--foreground,#171717);font-family:var(--font-sans,-apple-system,"Apple SD Gothic Neo",sans-serif);font-size:14px;line-height:1.55}
+.wrap{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.side{flex:1 1 300px;min-width:280px}
+.side h1{font-size:18px;margin:0 0 4px}
+.side .sub{color:var(--muted-foreground,#737373);font-size:13px;margin:0 0 14px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.steps li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:var(--radius,8px);cursor:pointer;border:1px solid transparent}
+.steps li:hover{background:var(--accent,#f4f4f5);color:var(--accent-foreground,#171717)}
+.steps li.on{border-color:var(--border,#e5e5e5);background:var(--card,#fafafa)}
+.steps .no{flex:0 0 22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--muted,#f1f1f1);color:var(--muted-foreground,#666)}
+.steps li.on .no{background:var(--primary,#171717);color:var(--primary-foreground,#fff)}
+.steps .tt{font-weight:600;font-size:13.5px}
+.steps .ds{font-size:12.5px;color:var(--muted-foreground,#737373)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:0 7px;border-radius:999px;margin-right:4px;vertical-align:1px}
+.fe{background:color-mix(in srgb,var(--chart-1,#2563eb) 18%,transparent)}
+.be{background:color-mix(in srgb,var(--chart-2,#16a34a) 20%,transparent)}
+.ht{background:color-mix(in srgb,var(--chart-4,#9333ea) 18%,transparent)}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;font-size:12px}
+.foot{font-size:12px;color:var(--muted-foreground,#737373);margin-top:14px;border-top:1px solid var(--border,#e5e5e5);padding-top:10px}
+.ctrl{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.ctrl button{font:inherit;font-size:13px;padding:6px 12px;border-radius:var(--radius,8px);border:1px solid var(--border,#e5e5e5);background:var(--card,#fff);color:var(--card-foreground,#171717);cursor:pointer}
+.ctrl button:hover{background:var(--accent,#f4f4f5);color:var(--accent-foreground,#171717)}
+.ctrl button.sel{background:var(--primary,#171717);color:var(--primary-foreground,#fff);border-color:transparent}
+
+/* ===== phone mock: fixed Aurora palette ===== */
+.phone{width:360px;height:760px;border-radius:44px;background:#0b0b0b;padding:12px;box-sizing:border-box;box-shadow:0 10px 30px rgba(0,0,0,.18);flex:0 0 auto}
+.scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff;color:#111;font-family:"Jost","Noto Sans KR",sans-serif;font-size:14px}
+.sbar{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:13px;font-weight:600}
+.sbar .r{letter-spacing:1px;font-size:11px}
+.page{position:absolute;top:34px;left:0;right:0;bottom:0;display:flex;flex-direction:column}
+.hdr{height:52px;display:flex;align-items:center;gap:12px;padding:0 20px}
+.hdr .ttl{flex:1;font-family:"Marcellus","Noto Serif KR",serif;font-size:17px}
+.ico{width:26px;height:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#1d3b33}
+.body{flex:1;overflow-y:auto;padding:8px 20px 110px}
+.brand{font-size:11.5px;letter-spacing:3.5px;color:#8a8a8a;font-weight:600;margin:18px 0 10px;text-transform:uppercase}
+h2.hl{font-family:"Marcellus","Noto Serif KR",serif;font-weight:500;font-size:25px;line-height:1.3;margin:0 0 10px;letter-spacing:-.2px}
+.desc{color:#4b4b4b;font-size:14px;margin:0 0 20px}
+.lbl{font-weight:600;font-size:13.5px;margin:16px 0 8px}
+.inp{border:1px solid #e3e3e3;border-radius:10px;height:46px;display:flex;align-items:center;padding:0 14px;font-size:15px;color:#111}
+.inp.ph{color:#a3a3a3}
+.box{border:1px solid #e6e6e6;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px}
+.row .k{color:#6b6b6b}
+.row .v{font-weight:500;text-align:right}
+.hr{height:1px;background:#efefef;margin:6px 0}
+.cta{position:absolute;left:20px;right:20px;bottom:26px}
+.btn{height:50px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;color:#fff;cursor:pointer;background:linear-gradient(115deg,#a88f5c 0%,#5f6a4c 28%,#1f453b 58%,#060a08 100%);user-select:none}
+.btn.gray{background:#8f8f8f}
+.lnk{text-align:center;color:#1d3b33;font-weight:600;margin-top:14px;cursor:pointer}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #f0f0f0;font-size:14px;cursor:pointer}
+.chk .c{flex:0 0 20px;height:20px;border-radius:6px;border:1.5px solid #c9c9c9;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff}
+.chk.on .c{background:#1d3b33;border-color:#1d3b33}
+.chk .v{margin-left:auto;color:#9a9a9a;font-size:12.5px;white-space:nowrap}
+.chk.all{font-weight:600;border-bottom:1px solid #e3e3e3}
+.spin{width:46px;height:46px;border-radius:50%;border:3px solid #e8e2d4;border-top-color:#1d3b33;margin:120px auto 24px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.center{text-align:center}
+.room{font-family:"Marcellus",serif;font-size:15px;color:#6b6b6b;letter-spacing:1px}
+.roomno{font-family:"Marcellus",serif;font-size:40px;line-height:1.1;margin:2px 0 0}
+.pinbox{background:#f6f3ec;border-radius:16px;padding:18px 16px 16px;margin:16px 0 12px;text-align:center}
+.pinlbl{font-size:12.5px;color:#6b6b6b;letter-spacing:.5px}
+.pin{display:flex;justify-content:center;gap:7px;margin:10px 0 8px}
+.pin span{width:36px;height:46px;border-radius:9px;background:#fff;border:1px solid #e5dfcf;display:flex;align-items:center;justify-content:center;font-family:"Jost",sans-serif;font-size:24px;font-weight:600;color:#1d3b33}
+.pinvalid{font-size:12.5px;color:#6b6b6b}
+.tip{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #f0f0f0}
+.tip .i{flex:0 0 34px;height:34px;border-radius:10px;background:#eef2ef;display:flex;align-items:center;justify-content:center;font-size:17px}
+.tip .t{font-weight:600;font-size:14px}
+.tip .d{font-size:13px;color:#5b5b5b}
+.tip.hi .i{background:#f6efdd}
+.ok{width:58px;height:58px;border-radius:50%;background:#1d3b33;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;margin:70px auto 22px}
+.ok.warn{background:#a88f5c}
+/* kakao */
+.kk{background:#bacee0;position:absolute;inset:0;display:flex;flex-direction:column}
+.kk .kh{height:52px;display:flex;align-items:center;padding:0 16px;gap:10px;font-family:"Noto Sans KR",sans-serif;font-size:16px;font-weight:500;color:#111}
+.kk .kb{flex:1;padding:10px 12px;font-family:"Noto Sans KR",sans-serif}
+.kk .date{text-align:center;font-size:11.5px;color:#fff;background:rgba(0,0,0,.12);border-radius:20px;width:max-content;margin:4px auto 12px;padding:3px 12px}
+.kk .who{display:flex;gap:8px}
+.kk .av{flex:0 0 40px;height:40px;border-radius:15px;background:#1d3b33;color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Marcellus",serif;font-size:13px}
+.kk .nm{font-size:12.5px;color:#333;margin-bottom:5px}
+.kk .card{background:#fff;border-radius:4px 14px 14px 14px;width:232px;overflow:hidden;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+.kk .ytop{background:#fee500;padding:9px 12px;font-size:13px;font-weight:700}
+.kk .cbody{padding:12px;font-size:13px;line-height:1.6;color:#222}
+.kk .cbtn{margin:0 12px 12px;background:#f3f3f3;border-radius:6px;text-align:center;padding:10px;font-size:13.5px;cursor:pointer;color:#111}
+.kk .cbtn.hint{box-shadow:0 0 0 2px #1d3b33;animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{50%{box-shadow:0 0 0 4px rgba(29,59,51,.25)}}
+.kk .time{font-size:10.5px;color:#555;align-self:flex-end;margin-left:4px}
+body{max-width:1000px;margin:28px auto!important;padding:0 20px}
+</style></head><body>
+<div class="wrap">
+  <div>
+    <div class="phone"><div class="scr" id="scr"></div></div>
+    <div class="ctrl">
+      <button id="prev">◀ 이전</button><button id="next">다음 ▶</button>
+      <button id="lang">EN</button>
+    </div>
+    <div class="ctrl" id="scen">
+      <button data-b="0" class="sel">잔액 없음</button><button data-b="1">잔액 있음</button>
+    </div>
+  </div>
+  <div class="side">
+    <h1>모바일 체크인 프로토타입</h1>
+    <p class="sub">미드시티 명동 · 오로라 모바일 체크인(DX-02) 기본 화면 기준 · 화면 버튼을 눌러도, 오른쪽 단계를 눌러도 넘어가요</p>
+    <div class="legend"><span class="tag fe">FE 화면</span><span class="tag be">BE 연동·발송</span><span class="tag ht">호텔 몫</span></div>
+    <ol class="steps" id="steps"></ol>
+    <div class="foot">예시 데이터(예약번호·이름·객실·핀번호)는 가짜예요. 오로라 기본 화면의 약관 동의 단계는 어드민 설정으로 켜고 끌 수 있어요. 키오스크 QR 카드키는 아직 범위 확정 전이라 넣지 않았어요.</div>
+  </div>
+</div>
+<script>
+const T={
+ ko:{brand:'HOTEL MIDCITY MYEONGDONG',hotelKo:'호텔 미드시티 명동',
+  k_ci_top:'알림톡 도착',k_ci:'홍길동님, 오늘 체크인하시는 날이에요.\n\n▶ 체크인: 12월 24일(수) 15:00부터\n▶ 예약번호: 2412-0381\n\n프론트에 들르지 않고 휴대폰으로 체크인하면 객실 번호와 출입 핀번호를 바로 받을 수 있어요.',k_ci_btn:'모바일 체크인',
+  find_t:'예약 찾기',find_h:'예약을 찾아볼게요',resno:'예약번호',lname:'예약자 성',find_btn:'예약 찾기',
+  conf_t:'예약 확인',conf_h:'예약 내용을 확인해 주세요',guest:'예약자',stay:'투숙 기간',stayv:'12.24 (수) – 12.26 (금) · 2박',rtype:'객실 타입',rtypev:'디럭스 더블',people:'인원',peoplev:'성인 2',ciTime:'체크인',coTime:'체크아웃',conf_btn:'다음',
+  terms_t:'약관 동의',terms_h:'체크인 전에 동의가 필요해요',all:'전체 동의',t1:'숙박 이용 약관 (필수)',t2:'개인정보 수집·이용 (필수)',t3:'마케팅 정보 수신 (선택)',view:'보기',terms_btn:'동의하고 체크인',
+  proc_h:'객실을 배정하고 있어요',proc_d:'잠시만 기다려 주세요.\n출입 핀번호를 함께 발급하고 있어요.',
+  done_t:'체크인 완료',done_h:'체크인이 끝났어요',room:'ROOM',pinl:'출입 핀번호',pinv:'12.24 15:00 – 12.26 11:00 사용 가능',
+  tip1t:'엘리베이터',tip1d:'키패드에 핀번호를 누르면 객실 층으로 갈 수 있어요.',tip2t:'객실 문',tip2d:'도어락 키패드에 같은 핀번호를 누르세요.',tip3t:'객실 전원',tip3d:'방 안에 있는 전원키를 입구 키홀더에 꽂아 주세요.',done_btn:'확인',
+  k_co_top:'알림톡 도착',k_co:'홍길동님, 오늘은 체크아웃하시는 날이에요.\n\n▶ 체크아웃: 12월 26일(금) 11:00까지\n▶ 객실: 1207호\n\n휴대폰으로 바로 체크아웃할 수 있어요.',k_co_btn:'모바일 체크아웃',
+  co_h:'셀프 체크아웃',co_d:'이 휴대폰에서 요금을 확인하고 바로 체크아웃하세요.',coTimeL:'호텔 체크아웃 시각',charges:'추가 요금',none:'0원',minibar:'미니바',due:'결제할 금액',co_btn:'체크아웃 시작',
+  bye_h:'체크아웃이 끝났어요',bye_d:'이용해 주셔서 감사해요.\n출입 핀번호는 이제 사용할 수 없어요.\n전원키는 객실에 두고 가 주세요.',bye_btn:'닫기',
+  fd_h:'프론트에서 정산을 도와드릴게요',fd_d:'결제할 금액이 남아 있어요.\n1층 프론트 데스크에 들러 주세요.',fd_amt:'남은 금액',fd_btn:'확인',today:'2026년 12월 24일 수요일',today2:'2026년 12월 26일 금요일'},
+ en:{brand:'HOTEL MIDCITY MYEONGDONG',hotelKo:'Hotel Midcity Myeongdong',
+  k_ci_top:'Notification',k_ci:'Hi Gildong, your check-in is today.\n\n▶ Check-in: Dec 24 (Wed) from 15:00\n▶ Reservation: 2412-0381\n\nCheck in on your phone to get your room number and door PIN right away — no need to stop at the front desk.',k_ci_btn:'Mobile check-in',
+  find_t:'Find reservation',find_h:"Let's find your reservation",resno:'Reservation Number',lname:'Last name',find_btn:'Find reservation',
+  conf_t:'Reservation',conf_h:'Please check your reservation',guest:'Guest',stay:'Stay',stayv:'Dec 24 – Dec 26 · 2 nights',rtype:'Room type',rtypev:'Deluxe Double',people:'Guests',peoplev:'2 adults',ciTime:'Check-in',coTime:'Check-out',conf_btn:'Next',
+  terms_t:'Agreements',terms_h:'Please agree before check-in',all:'Agree to all',t1:'Terms of stay (required)',t2:'Personal data collection (required)',t3:'Marketing messages (optional)',view:'View',terms_btn:'Agree and check in',
+  proc_h:'Assigning your room',proc_d:'Just a moment.\nWe are issuing your door PIN as well.',
+  done_t:'Checked in',done_h:"You're checked in",room:'ROOM',pinl:'Door PIN',pinv:'Valid Dec 24 15:00 – Dec 26 11:00',
+  tip1t:'Elevator',tip1d:'Enter the PIN on the keypad to reach your floor.',tip2t:'Room door',tip2d:'Enter the same PIN on the door lock keypad.',tip3t:'Room power',tip3d:'Insert the power key in your room into the slot by the door.',done_btn:'OK',
+  k_co_top:'Notification',k_co:'Hi Gildong, today is your check-out day.\n\n▶ Check-out: Dec 26 (Fri) by 11:00\n▶ Room: 1207\n\nYou can check out on your phone.',k_co_btn:'Mobile check-out',
+  co_h:'Self check-out',co_d:'Review your charges on this phone and check out right away.',coTimeL:'Hotel check-out time',charges:'Extra charges',none:'KRW 0',minibar:'Minibar',due:'Amount due',co_btn:'Start check-out',
+  bye_h:"You're checked out",bye_d:'Thank you for staying with us.\nYour door PIN no longer works.\nPlease leave the power key in the room.',bye_btn:'Close',
+  fd_h:'The front desk will help you settle',fd_d:'There is an amount left to pay.\nPlease visit the front desk on the 1st floor.',fd_amt:'Balance',fd_btn:'OK',today:'Wednesday, December 24, 2026',today2:'Friday, December 26, 2026'}
+};
+const STEPS=[
+ {t:'체크인 안내 알림톡',d:'체크인 당일, 오늘 예약자에게 자동 발송',w:[['be','BE']]},
+ {t:'예약 찾기',d:'알림톡 링크로 들어오면 예약번호·성이 채워져 있음. 산하 PMS에서 예약 조회',w:[['fe','FE'],['be','BE']]},
+ {t:'예약 확인',d:'투숙 기간·객실 타입·인원 확인. 차량 등록 없음',w:[['fe','FE']]},
+ {t:'약관 동의',d:'오로라 기본 단계. 어드민에서 켜고 끔',w:[['fe','FE']]},
+ {t:'객실 배정·핀 발급',d:'산하 PMS 자동 배정·체크인 반영 → 크리스텍 핀번호 발급',w:[['be','BE']]},
+ {t:'체크인 완료 · 핀번호',d:'객실 번호·핀번호·사용 기간, 엘리베이터·문·전원키 안내',w:[['fe','FE'],['ht','전원키 비치']]},
+ {t:'체크아웃 안내 알림톡',d:'체크아웃 당일 자동 발송',w:[['be','BE']]},
+ {t:'셀프 체크아웃',d:'산하 PMS에서 잔액 조회. 아래 버튼으로 잔액 있음/없음 전환',w:[['fe','FE'],['be','BE']]},
+ {t:'체크아웃 완료 / 프론트 안내',d:'잔액 없으면 PMS 체크아웃 + 핀 만료. 있으면 프론트 안내',w:[['fe','FE'],['be','BE']]}
+];
+let s=0,L='ko',bal=0,agree=[true,true,false];
+const $=id=>document.getElementById(id);
+const t=k=>T[L][k];
+const nl=x=>x.replace(/\n/g,'<br>');
+const globe='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"/></svg>';
+const back='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+const sbar='<div class="sbar"><span>9:41</span><span class="r">●●● ᯤ ▮</span></div>';
+function hdr(title,hasBack){return `<div class="hdr">${hasBack?`<div class="ico" data-go="-1">${back}</div>`:''}<div class="ttl">${title||''}</div><div class="ico" data-lang>${globe}</div></div>`}
+function kakao(top,msg,btn,date,tm){return `${sbar.replace('class="sbar"','class="sbar" style="background:#bacee0;position:relative;z-index:2"')}<div class="kk" style="top:34px"><div class="kh">‹&nbsp; ${t('hotelKo')}</div><div class="kb"><div class="date">${date}</div><div class="who"><div class="av">MC</div><div><div class="nm">${t('hotelKo')}</div><div style="display:flex"><div class="card"><div class="ytop">${top}</div><div class="cbody">${nl(msg)}</div><div class="cbtn hint" data-go="1">${btn}</div></div><span class="time">${tm}</span></div></div></div></div></div>`}
+const R={
+ 0:()=>kakao(t('k_ci_top'),t('k_ci'),t('k_ci_btn'),t('today'),'09:00'),
+ 1:()=>`${sbar}<div class="page">${hdr(t('find_t'),false)}<div class="body"><div class="brand">${t('brand')}</div><h2 class="hl">${t('find_h')}</h2><div class="lbl">${t('resno')}</div><div class="inp">2412-0381</div><div class="lbl">${t('lname')}</div><div class="inp">${L==='ko'?'홍':'HONG'}</div></div><div class="cta"><div class="btn" data-go="1">${t('find_btn')}</div></div></div>`,
+ 2:()=>`${sbar}<div class="page">${hdr(t('conf_t'),true)}<div class="body"><div class="brand">${t('brand')}</div><h2 class="hl">${t('conf_h')}</h2><div class="box"><div class="row"><span class="k">${t('guest')}</span><span class="v">${L==='ko'?'홍길동':'Gildong Hong'}</span></div><div class="row"><span class="k">${t('resno')}</span><span class="v">2412-0381</span></div><div class="hr"></div><div class="row"><span class="k">${t('stay')}</span><span class="v">${t('stayv')}</span></div><div class="row"><span class="k">${t('rtype')}</span><span class="v">${t('rtypev')}</span></div><div class="row"><span class="k">${t('people')}</span><span class="v">${t('peoplev')}</span></div></div><div class="box"><div class="row"><span class="k">${t('ciTime')}</span><span class="v">15:00</span></div><div class="row"><span class="k">${t('coTime')}</span><span class="v">11:00</span></div></div></div><div class="cta"><div class="btn" data-go="1">${t('conf_btn')}</div></div></div>`,
+ 3:()=>{const req=agree[0]&&agree[1];const all=agree.every(Boolean);const c=(i,k)=>`<div class="chk ${agree[i]?'on':''}" data-ag="${i}"><span class="c">✓</span><span>${t(k)}</span><span class="v">${t('view')}</span></div>`;
+   return `${sbar}<div class="page">${hdr(t('terms_t'),true)}<div class="body"><div class="brand">${t('brand')}</div><h2 class="hl">${t('terms_h')}</h2><div class="chk all ${all?'on':''}" data-ag="all"><span class="c">✓</span><span>${t('all')}</span></div>${c(0,'t1')}${c(1,'t2')}${c(2,'t3')}</div><div class="cta"><div class="btn ${req?'':'gray'}" ${req?'data-go="1"':''}>${t('terms_btn')}</div></div></div>`},
+ 4:()=>`${sbar}<div class="page"><div class="body center"><div class="spin"></div><h2 class="hl" style="font-size:22px">${t('proc_h')}</h2><p class="desc">${nl(t('proc_d'))}</p></div></div>`,
+ 5:()=>`${sbar}<div class="page">${hdr(t('done_t'),false)}<div class="body"><div class="brand">${t('brand')}</div><h2 class="hl">${t('done_h')}</h2><div class="pinbox"><div class="room">${t('room')}</div><div class="roomno">1207</div><div class="pinlbl" style="margin-top:14px">${t('pinl')}</div><div class="pin">${'482197'.split('').map(d=>`<span>${d}</span>`).join('')}</div><div class="pinvalid">${t('pinv')}</div></div><div class="tip"><div class="i">🛗</div><div><div class="t">${t('tip1t')}</div><div class="d">${t('tip1d')}</div></div></div><div class="tip"><div class="i">🚪</div><div><div class="t">${t('tip2t')}</div><div class="d">${t('tip2d')}</div></div></div><div class="tip hi"><div class="i">💡</div><div><div class="t">${t('tip3t')}</div><div class="d">${t('tip3d')}</div></div></div></div><div class="cta"><div class="btn" data-go="1">${t('done_btn')}</div></div></div>`,
+ 6:()=>kakao(t('k_co_top'),t('k_co'),t('k_co_btn'),t('today2'),'08:00'),
+ 7:()=>`${sbar}<div class="page">${hdr('',true)}<div class="body"><h2 class="hl" style="margin-top:14px">${t('co_h')}</h2><p class="desc">${t('co_d')}</p><div class="box"><div class="row"><span class="k">${t('coTimeL')}</span><span class="v">11:00</span></div></div><div class="box"><div class="row"><span class="k">${t('room')} 1207 · ${t('stayv')}</span></div><div class="hr"></div><div class="row"><span class="k">${t('minibar')}</span><span class="v">${bal?(L==='ko'?'12,000원':'KRW 12,000'):t('none')}</span></div><div class="row"><span class="k"><b style="color:#111">${t('due')}</b></span><span class="v"><b>${bal?(L==='ko'?'12,000원':'KRW 12,000'):t('none')}</b></span></div></div></div><div class="cta"><div class="btn" data-go="1">${t('co_btn')}</div></div></div>`,
+ 8:()=>bal?`${sbar}<div class="page"><div class="body center"><div class="ok warn">!</div><h2 class="hl" style="font-size:23px">${t('fd_h')}</h2><p class="desc">${nl(t('fd_d'))}</p><div class="box" style="text-align:left"><div class="row"><span class="k">${t('fd_amt')}</span><span class="v">${L==='ko'?'12,000원':'KRW 12,000'}</span></div></div></div><div class="cta"><div class="btn" data-go="0">${t('fd_btn')}</div></div></div>`
+           :`${sbar}<div class="page"><div class="body center"><div class="ok">✓</div><h2 class="hl" style="font-size:23px">${t('bye_h')}</h2><p class="desc">${nl(t('bye_d'))}</p></div><div class="cta"><div class="btn" data-go="0">${t('bye_btn')}</div></div></div>`
+};
+function render(){
+ if(s===4){clearTimeout(window._tm);window._tm=setTimeout(()=>{if(s===4){s=5;render()}},1600)}
+ $('scr').innerHTML=R[s]();
+ $('steps').innerHTML=STEPS.map((x,i)=>`<li class="${i===s?'on':''}" data-step="${i}"><span class="no">${i+1}</span><div><div class="tt">${x.t}</div><div class="ds">${x.w.map(w=>`<span class="tag ${w[0]}">${w[1]}</span>`).join('')}${x.d}</div></div></li>`).join('');
+ $('lang').textContent=L==='ko'?'EN':'KO';
+ document.querySelectorAll('#scen button').forEach(x=>x.classList.toggle('sel',+x.dataset.b===bal));
+}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');const st=e.target.closest('[data-step]');const ag=e.target.closest('[data-ag]');const lg=e.target.closest('[data-lang]');const b=e.target.closest('[data-b]');
+ if(lg){L=L==='ko'?'en':'ko';render();return}
+ if(ag){const k=ag.dataset.ag;if(k==='all'){const v=!agree.every(Boolean);agree=[v,v,v]}else{agree[+k]=!agree[+k]}render();return}
+ if(b){bal=+b.dataset.b;document.querySelectorAll('#scen button').forEach(x=>x.classList.toggle('sel',x===b));render();return}
+ if(st){s=+st.dataset.step;render();return}
+ if(g){const d=+g.dataset.go;s=d===0?0:Math.max(0,Math.min(8,s+d));render();return}
+});
+$('prev').onclick=()=>{s=Math.max(0,s-1);render()};
+$('next').onclick=()=>{s=Math.min(8,s+1);render()};
+$('lang').onclick=()=>{L=L==='ko'?'en':'ko';render()};
+{const h=(location.hash||'').slice(1).split(',');if(h[0]!=='')s=Math.max(0,Math.min(8,+h[0]||0));if(h[1]==='en')L='en';if(h[2]==='1')bal=1;}
+render();
+</script>
+</body></html>
